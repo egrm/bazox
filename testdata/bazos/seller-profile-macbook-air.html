@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<title>Hodnocení a inzeráty uživatele: CELÁ NABÍDKA ZDE: | Bazos.cz</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="description" content="Inzerce zdarma online - hodnocení uživatelů. Přidejte kladné nebo záporné hodnocení uživatele.">
+<meta name="google-play-app" content="app-id=cz.ackee.bazos">
+<meta name="apple-itunes-app" content="app-id=1195042966">
+<meta property="fb:admins" content="1055875657">
+<meta property="og:image" content="https://www.bazos.cz/obrazky/bazoslogoface.png">
+<meta name="ROBOTS" content="NOINDEX">
+<link rel="stylesheet" href="https://www.bazos.cz/bazos67hp.css" type="text/css"><link rel="preload" as="image" href="https://www.bazos.cz/obrazky/bazos.svg">
+<link rel="icon" href="https://www.bazos.cz/favicon.svg" type="image/svg+xml">
+<link rel="icon" HREF="https://www.bazos.cz/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="https://www.bazos.cz/apple-touch-icon.png">
+<link rel="search" type="application/opensearchdescription+xml" href="https://www.bazos.cz/search.xml" title="Bazoš.cz">
+<script>
+var xhr = new XMLHttpRequest();
+var naseptavac_value = '';
+function naseptavac(value) {
+  if (value=='')  {
+  	naseptavac_value = '';
+  	document.getElementById('vysledek').innerHTML='';
+  	}
+else {
+	if (naseptavac_value == value) {
+		return false;
+	}
+	naseptavac_value = value;
+	setTimeout(function () {
+		if (naseptavac_value != value) {
+			return false;
+		}
+		xhr.onreadystatechange = function() {
+ 		 if (this.readyState == 4 && naseptavac_value == value){
+				document.getElementById('vysledek').innerHTML = this.responseText;
+			}
+ 		 };
+		xhr.open("POST", '/suggest.php');
+		xhr.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+		xhr.send('rubnas=HP&qnas='+encodeURIComponent(naseptavac_value));
+	}, 250);
+}
+}
+
+var naseptavacpsc_value = '';
+function naseptavacpsc(value) {
+  if (value=='')  {
+  	naseptavacpsc_value = '';
+  	document.getElementById('vysledekpsc').innerHTML='<table cellpadding=\"3\" cellspacing=\"0\" class=\"tablenaspsc\"><tr><td class=\"act\" onclick=\"getLocation();\"><b>Inzeráty v okolí</b></td></tr></table>';
+  	}
+else {
+	if (naseptavacpsc_value == value) {
+		return false;
+	}
+	naseptavacpsc_value = value;
+	setTimeout(function () {
+		if (naseptavacpsc_value != value) {
+			return false;
+		}
+		xhr.onreadystatechange = function() {
+ 		 if (this.readyState == 4 && naseptavacpsc_value == value){
+				document.getElementById('vysledekpsc').innerHTML = this.responseText;
+			}
+ 		 };
+		xhr.open("POST", '/suggestpsc.php');
+		xhr.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+		xhr.send('qnaspsc='+encodeURIComponent(naseptavacpsc_value));
+	}, 250);
+}
+}
+
+function getLocation() {
+if (navigator.geolocation) {navigator.geolocation.getCurrentPosition(showPosition);}
+else {document.getElementById('hlokalita').value = '';}
+}
+function showPosition(position) {
+		xhr.onreadystatechange = function() {
+ 		 if (this.readyState == 4){
+				document.getElementById('hlokalita').value = this.responseText;
+				document.forms['formt'].submit();
+			}
+ 		 };
+		xhr.open("POST", '/zip.php');
+		xhr.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+		xhr.send('latitude='+encodeURIComponent(position.coords.latitude)+'&longitude='+encodeURIComponent(position.coords.longitude));
+}
+
+function odeslatakci(postaction,value1,value2,value3) {
+document.getElementById('postaction').value = postaction;
+document.getElementById("postv1").value = value1;
+document.getElementById("postv2").value = value2;
+document.getElementById("postv3").value = value3;
+document.formaction.submit();
+}
+</script>
+</head>
+
+<body>
+
+<div class="sirka">
+
+
+<div class="listalogor">
+<div class="listalogol"><a href="https://www.bazos.cz/" title="Bazos.cz - Inzerce, bazar"><img src="https://www.bazos.cz/obrazky/bazos.svg" width="199" height="34" alt="Bazos.cz - Inzerce, inzeráty"></a></div>
+<div class="listalogom"> <b>... inzerce pro každého</b></div>
+<div class="listalogop"><a href="https://www.bazos.cz/oblibene.php"><b>Oblíbené inzeráty</b></a> <a href="https://www.bazos.cz/moje-inzeraty.php"><b>Moje inzeráty</b></a> <a href="/pridat-inzerat.php"><b><span class=pridati>Přidat inzerát</span></b></a></div>
+</div>
+
+<form name="formt" id="formt" method=get action="/search.php">
+<div class="listah">
+<div class="rubriky">
+<b>
+Co: <span class=vysokoli><span id="vysledek"></span><input type="search" onkeyup="naseptavac(this.value);" id=hledat name=hledat size="17" maxlength="256" value="" autocomplete="off" title="Co? Vyhledávaný výraz" ></span>
+
+<select name="rubriky" onchange='this.form.submit();' title="Vyber rubriku">
+<option value="www" selected>Všechny rubriky</option>
+<option value="auto">Auto</option>
+<option value="deti">Děti</option>
+<option value="dum">Dům a zahrada</option>
+<option value="elektro">Elektro</option>
+<option value="foto">Foto</option>
+<option value="hudba">Hudba</option>
+<option value="knihy">Knihy</option>
+<option value="mobil">Mobily</option>
+<option value="motorky">Motorky</option>
+<option value="nabytek">Nábytek</option>
+<option value="obleceni">Oblečení</option>
+<option value="pc">PC</option>
+<option value="prace">Práce</option>
+<option value="reality">Reality</option>
+<option value="sluzby">Služby</option>
+<option value="sport">Sport</option>
+<option value="stroje">Stroje</option>
+<option value="vstupenky">Vstupenky</option>
+<option value="zvirata">Zvířata</option>
+<option value="ostatni">Ostatní</option>
+</select>
+
+Lokalita: <span class=vysokolipsc><span id="vysledekpsc"></span><input type="search" name="hlokalita" id="hlokalita" onkeyup="naseptavacpsc(this.value);" onclick="naseptavacpsc(this.value);" value="" size="4" maxlength="25" autocomplete="off" title="Kde? PSČ (místo)" style="-webkit-appearance: none;"></span>
+Okolí: <input name="humkreis" title="Okolí v km" value="25" size="3" style="width: 25px;"> km
+Cena od: <input name=cenaod title="Cena od Kč" maxlength="12" size="5" value=""> - do: <input name=cenado title="Cena do Kč" maxlength="12" size="5" value=""> Kč <input type="submit" name="Submit" value="Hledat">
+<input type="hidden" name="order" id="order"><input type="hidden" name="kitx" value="ano"></b>
+</div>
+</div>
+</form>
+<div class="drobky"><a href="https://www.bazos.cz/" title="Inzerce Bazoš">Hlavní stránka</a> > <b>Hodnocení a inzeráty uživatele</b></div><br>
+
+
+<div class="flexmain"><div class="menuleft"><div class="nadpismenu">Inzerce</div>
+<div class="barvalmenu">
+<div class="barvaleva">
+<div align="center">
+
+<br>
+<a href="https://auto.bazos.cz/"><b>Auto</b></a>
+Inzeráty Celkem: 432562<br>
+Za 24 hodin: 23140<br><br>
+
+<br>
+<a href="https://deti.bazos.cz/"><b>Děti</b></a>
+Inzeráty Celkem: 162807<br>
+Za 24 hodin: 3234<br><br>
+
+<br>
+<a href="https://dum.bazos.cz/"><b>Dům a zahrada</b></a>
+Inzeráty Celkem: 124582<br>
+Za 24 hodin: 3959<br><br>
+
+<br>
+<a href="https://elektro.bazos.cz/"><b>Elektro</b></a>
+Inzeráty Celkem: 76956<br>
+Za 24 hodin: 2221<br><br>
+
+<br>
+<a href="https://foto.bazos.cz/"><b>Foto</b></a>
+Inzeráty Celkem: 13159<br>
+Za 24 hodin: 445<br><br>
+
+<br>
+<a href="https://hudba.bazos.cz/"><b>Hudba</b></a>
+Inzeráty Celkem: 20529<br>
+Za 24 hodin: 705<br><br>
+
+<br>
+<a href="https://knihy.bazos.cz/"><b>Knihy</b></a>
+Inzeráty Celkem: 41211<br>
+Za 24 hodin: 925<br><br>
+
+<br>
+<a href="https://mobil.bazos.cz/"><b>Mobily</b></a>
+Inzeráty Celkem: 23453<br>
+Za 24 hodin: 999<br><br>
+
+<br>
+<a href="https://motorky.bazos.cz/"><b>Motorky</b></a>
+Inzeráty Celkem: 72657<br>
+Za 24 hodin: 2942<br><br>
+
+<br>
+<a href="https://nabytek.bazos.cz/"><b>Nábytek</b></a>
+Inzeráty Celkem: 73142<br>
+Za 24 hodin: 2424<br><br>
+
+<br>
+<a href="https://obleceni.bazos.cz/"><b>Oblečení</b></a>
+Inzeráty Celkem: 105005<br>
+Za 24 hodin: 2063<br><br>
+
+<br>
+<a href="https://pc.bazos.cz/"><b>PC</b></a>
+Inzeráty Celkem: 50063<br>
+Za 24 hodin: 1942<br><br>
+
+<br>
+<a href="https://prace.bazos.cz/"><b>Práce</b></a>
+Inzeráty Celkem: 6208<br>
+Za 24 hodin: 824<br><br>
+
+<br>
+<a href="https://reality.bazos.cz/"><b>Reality</b></a>
+Inzeráty Celkem: 45273<br>
+Za 24 hodin: 2565<br><br>
+
+<br>
+<a href="https://sluzby.bazos.cz/"><b>Služby</b></a>
+Inzeráty Celkem: 7706<br>
+Za 24 hodin: 864<br><br>
+
+<br>
+<a href="https://sport.bazos.cz/"><b>Sport</b></a>
+Inzeráty Celkem: 94744<br>
+Za 24 hodin: 2772<br><br>
+
+<br>
+<a href="https://stroje.bazos.cz/"><b>Stroje</b></a>
+Inzeráty Celkem: 74332<br>
+Za 24 hodin: 3025<br><br>
+
+<br>
+<a href="https://vstupenky.bazos.cz/"><b>Vstupenky</b></a>
+Inzeráty Celkem: 2299<br>
+Za 24 hodin: 153<br><br>
+
+<br>
+<a href="https://zvirata.bazos.cz/"><b>Zvířata</b></a>
+Inzeráty Celkem: 38233<br>
+Za 24 hodin: 1913<br><br>
+
+<br>
+<a href="https://ostatni.bazos.cz/"><b>Ostatní</b></a>
+Inzeráty Celkem: 163042<br>
+Za 24 hodin: 3782<br><br>
+
+
+
+</div>
+</div></div>
+<br><br>
+
+
+
+<br><div class="mobilskryt" style="text-align: center;">
+<a style="font-size: 13px;text-decoration: none;color:#000000;" href="https://www.jasminka.cz/kniha/clemens-kuby-leceni-zazrak-v-nas.html" target="_blank" rel=”nofollow”><b>Knihkupectví Jasmínka</b><br>
+<span style="font-size: 13px;text-decoration: none;color:#ff6600;">
+<span style="color:#000000;">Clemens Kuby:</span> Léčení - Zázrak v nás<br><img src="https://www.jasminka.cz/images/v/lecenizv.jpg" width="100" alt="Knihkupectví Jasmínka" title="Knihkupectví Jasmínka" style="border: 1px solid Black;margin: 4px;">
+<br>
+<img src="https://www.bazos.cz/kosik.svg" alt="Jasminka" height="22" style="border: 0px;"> koupit</span></a></div>
+
+</div><div class="maincontent"><form name="formaction" method="post" style="display: inline;"><input type="hidden" id="postaction" name="postaction" value=""><input type="hidden" id="postv1" name="postv1" value=""><input type="hidden" id="postv2" name="postv2" value=""><input type="hidden" id="postv3" name="postv3" value=""></form>
+
+
+<b>Uživatel CELÁ NABÍDKA ZDE::</b><br><br>
+<form name="formm" method=get action="/hodnoceni.php">
+E-mail:
+<input type="email" name="mail" maxlength="256" size=30>
+ Telefon:
+<input name=telefon maxlength="256" value="">
+<input type="submit" name="Submit" value="Zobrazit uživatele" id="submit">
+</form>
+<br><br>
+
+<form name="formh" method=post action="/hodnotit.php">
+<input type="hidden" name="idmail" value="7982146">
+<input type="hidden" name="idphone" value="7322975">
+<input type="hidden" name="jmeno" value="CELÁ NABÍDKA ZDE:">
+<input type="submit" name="Submit" value="Ohodnotit uživatele" id="submit">
+</form>
+<br><br>
+
+<div class="listainzerat inzeratyflex">
+<div class="hodnocenitext">Všechna hodnocení uživatele (6):</div>
+<div class="hodnoceniznamenko"><b>Hodnocení</b></div>
+<div class="hodnocenidatum">Datum</div>
+</div>
+<div class="inzeraty inzeratyflex">
+<div class="hodnocenitext">
+<div class=popis>Prodejce velmi příjemný, zařízení v pořádku. Doporučuji</div><br>
+Hodnocení od: <b><a href="/hodnoceni.php?idmail=9378112&idphone=0&jmeno=Jakub+D.">Jakub D.</a> </b> - z IP: 78.80.16.***
+</div>
+<div class="hodnoceniznamenko"><b><img src="/obrazky/plus.png" width="30" height="30" alt="Kladné" title="Kladné"></b></div>
+<div class="hodnocenidatum">16.3. 2026</div>
+</div>
+
+<div class="inzeraty inzeratyflex">
+<div class="hodnocenitext">
+<div class=popis>Vše v pořádku, mohu jen doporučit</div><br>
+Hodnocení od: <b><a href="/hodnoceni.php?idmail=9313788&idphone=0&jmeno=Martin+Oz%C3%A1bal">Martin Ozábal</a> </b> - z IP: 176.74.150.***
+</div>
+<div class="hodnoceniznamenko"><b><img src="/obrazky/plus.png" width="30" height="30" alt="Kladné" title="Kladné"></b></div>
+<div class="hodnocenidatum">20.2. 2026</div>
+</div>
+
+<div class="inzeraty inzeratyflex">
+<div class="hodnocenitext">
+<div class=popis>Fér jednání a rychlá domluva, vše vyřešeno během jednoho dne. Můžu jen doporučit. </div><br>
+Hodnocení od: <b><a href="/hodnoceni.php?idmail=9298639&idphone=7422846&jmeno=DL">DL</a> </b> - z IP: 90.182.144.***
+</div>
+<div class="hodnoceniznamenko"><b><img src="/obrazky/plus.png" width="30" height="30" alt="Kladné" title="Kladné"></b></div>
+<div class="hodnocenidatum">13.2. 2026</div>
+</div>
+
+<div class="inzeraty inzeratyflex">
+<div class="hodnocenitext">
+<div class=popis>Doporučuji, koupil jsem M3. Prodávající reagoval okamžitě a druhý den jsem už měl zařízení. Spokojenost!</div><br>
+Hodnocení od: <b><a href="/hodnoceni.php?idmail=9280903&idphone=7398449&jmeno=Karel+Janou%C5%A1ek">Karel Janoušek</a> </b> - z IP: 82.144.151.***
+</div>
+<div class="hodnoceniznamenko"><b><img src="/obrazky/plus.png" width="30" height="30" alt="Kladné" title="Kladné"></b></div>
+<div class="hodnocenidatum">6.2. 2026</div>
+</div>
+
+<div class="inzeraty inzeratyflex">
+<div class="hodnocenitext">
+<div class=popis>Velká spokojenost, kupoval jsem M3 Pro,prodávající velice ochotný, rychlá domluva a zboží bych řekl ještě v lepším stavu, než inzerováno . Doporučuji </div><br>
+Hodnocení od: <b><a href="/hodnoceni.php?idmail=9272206&idphone=7385739&jmeno=Adam">Adam</a> </b> - z IP: 37.188.188.***
+</div>
+<div class="hodnoceniznamenko"><b><img src="/obrazky/plus.png" width="30" height="30" alt="Kladné" title="Kladné"></b></div>
+<div class="hodnocenidatum">3.2. 2026</div>
+</div>
+<br><div class="strankovani">Stránka: <b><span class=cisla>1</span></b> <a href="hodnoceni.php?idphone=7322975&idmail=7982146&crh=5">2</a> <a href="hodnoceni.php?idphone=7322975&idmail=7982146&crh=5"><b>Další</b></a></div><br><br><br>
+<div class="listainzerat inzeratyflex">
+<div class="inzeratynadpis">Všechny inzeráty uživatele (9):</div>
+<div class="inzeratycena"><b>Cena</b></div>
+<div class="inzeratylok">Lokalita</div>
+<div class="inzeratyview">Zobrazeno</div>
+</div>
+<div class="inzeraty inzeratyflex">
+<div class="inzeratynadpis"><a href="https://pc.bazos.cz/inzerat/217045098/novy-apple-macbook-pro-14-m4512gb16gb100-baterie.php"><img src="https://www.bazos.cz/img/1t/098/217045098.jpg?t=1775487858" class="obrazek" alt="NOVÝ APPLE MACBOOK PRO 14” M4/512GB/16GB,100% BATERIE" width="170" height="128"></a>
+<span class=nadpis><a href="https://pc.bazos.cz/inzerat/217045098/novy-apple-macbook-pro-14-m4512gb16gb100-baterie.php">NOVÝ APPLE MACBOOK PRO 14” M4/512GB/16GB,100% BATERIE</a></span><span class=velikost10> - <span title="TOP 4x Platí do 24.4. 2026" class="ztop">TOP</span> - [9.4. 2026]</span><br>
+<div class=popis>ID:474
+Prodám pouze vyzkoušený Apple MacBook Pro 14” v barvě Space Black (černý), plně funkční, neblokovaný. S Českou klávesnicí
+
+Procesor: M4
+Ram: 16GB
+Úložiště: 512GB
+Baterie: 100% (5x nabitý)
+Vše původní - originál, nerozebírán!
+
+MacBook je ve stavu jako na fotografiích, plně funkční.
+ ...</div><br><br>
+</div>
+<div class="inzeratycena"><b><span translate="no">  29 999 Kč</span></b></div>
+<div class="inzeratylok">Praha 5<br>150 00</div>
+<div class="inzeratyview">468 x</div>
+<div class="inzeratyakce">
+<span onclick="odeslatakci('spam','217045098');return false;" class="akce paction">Označit špatný inzerát</span> <span onclick="odeslatakci('category','217045098');return false;" class="akce paction">Chybnou kategorii</span> <span onclick="odeslatakci('rating','7982146','7322975','CEL%C3%81+NAB%C3%8DDKA+ZDE%3A');return false;" class="akce paction">Ohodnotit uživatele</span> <span onclick="odeslatakci('edit','217045098','pc');return false;" class="akce paction">Smazat/Upravit/Topovat</span>
+</div>
+</div>
+
+<div class="inzeraty inzeratyflex">
+<div class="inzeratynadpis"><a href="https://pc.bazos.cz/inzerat/217044978/novy-apple-macbook-air-15-m3256gb16gbbaterie-100.php"><img src="https://www.bazos.cz/img/1t/978/217044978.jpg?t=1775487850" class="obrazek" alt="NOVÝ APPLE MACBOOK AIR 15” M3/256GB/16GB/BATERIE 100%" width="170" height="128"></a>
+<span class=nadpis><a href="https://pc.bazos.cz/inzerat/217044978/novy-apple-macbook-air-15-m3256gb16gbbaterie-100.php">NOVÝ APPLE MACBOOK AIR 15” M3/256GB/16GB/BATERIE 100%</a></span><span class=velikost10> - <span title="TOP 4x Platí do 24.4. 2026" class="ztop">TOP</span> - [9.4. 2026]</span><br>
+<div class=popis>ID: 495
+Prodám pouze vyzkoušený Apple MacBook Air 15,3” M3 space gray, plně funkční, neblokovaný. S českou klávesnicí
+
+Procesor: M3
+Ram: 16GB
+Úložiště: 256GB
+Baterie má kondici - 100%. Pouze 7x nabitý
+
+Příslušenství:
+Nabíječka
+
+CENA JE PEVNÁ
+
+NA MACBOOK POSKYTUJI MĚSÍČNÍ ZARUKU.
+
+Osob ...</div><br><br>
+</div>
+<div class="inzeratycena"><b><span translate="no">  20 999 Kč</span></b></div>
+<div class="inzeratylok">Praha 5<br>150 00</div>
+<div class="inzeratyview">320 x</div>
+<div class="inzeratyakce">
+<span onclick="odeslatakci('spam','217044978');return false;" class="akce paction">Označit špatný inzerát</span> <span onclick="odeslatakci('category','217044978');return false;" class="akce paction">Chybnou kategorii</span> <span onclick="odeslatakci('rating','7982146','7322975','CEL%C3%81+NAB%C3%8DDKA+ZDE%3A');return false;" class="akce paction">Ohodnotit uživatele</span> <span onclick="odeslatakci('edit','217044978','pc');return false;" class="akce paction">Smazat/Upravit/Topovat</span>
+</div>
+</div>
+
+<div class="inzeraty inzeratyflex">
+<div class="inzeratynadpis"><a href="https://pc.bazos.cz/inzerat/217044918/novy-apple-macbook-air-136-m316gb512gbbaterie-100.php"><img src="https://www.bazos.cz/img/1t/918/217044918.jpg?t=1775487843" class="obrazek" alt="NOVÝ APPLE MACBOOK AIR 13.6 M3/16GB/512GB/BATERIE 100%" width="170" height="128"></a>
+<span class=nadpis><a href="https://pc.bazos.cz/inzerat/217044918/novy-apple-macbook-air-136-m316gb512gbbaterie-100.php">NOVÝ APPLE MACBOOK AIR 13.6 M3/16GB/512GB/BATERIE 100%</a></span><span class=velikost10> - <span title="TOP 4x Platí do 24.4. 2026" class="ztop">TOP</span> - [9.4. 2026]</span><br>
+<div class=popis>ID: 518
+Prodám pouze vyzkoušený Apple MacBook Air 13.6” M3 Midnight, plně funkční, neblokovaný. S Českou klávesnicí
+
+Procesor: M3
+Ram: 16GB
+Úložiště: 512GB
+Baterie má kondici - 100%. Pouze 8x nabitý
+
+Příslušenství:
+Nabíječka
+
+CENA JE PEVNÁ
+
+NA MACBOOK POSKYTUJI MĚSÍČNÍ ZARUKU.
+
+Osobní ...</div><br><br>
+</div>
+<div class="inzeratycena"><b><span translate="no">  19 499 Kč</span></b></div>
+<div class="inzeratylok">Praha 5<br>150 00</div>
+<div class="inzeratyview">346 x</div>
+<div class="inzeratyakce">
+<span onclick="odeslatakci('spam','217044918');return false;" class="akce paction">Označit špatný inzerát</span> <span onclick="odeslatakci('category','217044918');return false;" class="akce paction">Chybnou kategorii</span> <span onclick="odeslatakci('rating','7982146','7322975','CEL%C3%81+NAB%C3%8DDKA+ZDE%3A');return false;" class="akce paction">Ohodnotit uživatele</span> <span onclick="odeslatakci('edit','217044918','pc');return false;" class="akce paction">Smazat/Upravit/Topovat</span>
+</div>
+</div>
+
+<div class="inzeraty inzeratyflex">
+<div class="inzeratynadpis"><a href="https://pc.bazos.cz/inzerat/217044823/novy-apple-macbook-air-13-m3512gb8gbzaruka-apple-2027.php"><img src="https://www.bazos.cz/img/1t/823/217044823.jpg?t=1775487831" class="obrazek" alt="NOVÝ APPLE MACBOOK AIR 13” M3/512GB/8GB,ZARUKA APPLE 2027" width="170" height="128"></a>
+<span class=nadpis><a href="https://pc.bazos.cz/inzerat/217044823/novy-apple-macbook-air-13-m3512gb8gbzaruka-apple-2027.php">NOVÝ APPLE MACBOOK AIR 13” M3/512GB/8GB,ZARUKA APPLE 2027</a></span><span class=velikost10> - <span title="TOP 4x Platí do 24.4. 2026" class="ztop">TOP</span> - [9.4. 2026]</span><br>
+<div class=popis>Prodám nový Apple MacBook Air 13” v barvě Midnight (černý), plně funkční, neblokovaný.
+
+Záruka: 8.2.2027 celosvětová u Apple
+
+Procesor: M3
+Ram: 8GB
+Úložiště: 512GB
+Baterie: 100% (2x nabitý)
+Vše původní - originál, nerozebírán!
+
+MacBook je ve stavu jako na fotografiích, plně funkční.
+
+Pří ...</div><br><br>
+</div>
+<div class="inzeratycena"><b><span translate="no">  18 499 Kč</span></b></div>
+<div class="inzeratylok">Praha 5<br>150 00</div>
+<div class="inzeratyview">186 x</div>
+<div class="inzeratyakce">
+<span onclick="odeslatakci('spam','217044823');return false;" class="akce paction">Označit špatný inzerát</span> <span onclick="odeslatakci('category','217044823');return false;" class="akce paction">Chybnou kategorii</span> <span onclick="odeslatakci('rating','7982146','7322975','CEL%C3%81+NAB%C3%8DDKA+ZDE%3A');return false;" class="akce paction">Ohodnotit uživatele</span> <span onclick="odeslatakci('edit','217044823','pc');return false;" class="akce paction">Smazat/Upravit/Topovat</span>
+</div>
+</div>
+
+<div class="inzeraty inzeratyflex">
+<div class="inzeratynadpis"><a href="https://pc.bazos.cz/inzerat/217044730/novy-apple-macbook-air-13-m3512gb16gbzaruka-apple-2027.php"><img src="https://www.bazos.cz/img/1t/730/217044730.jpg?t=1775487822" class="obrazek" alt="NOVÝ APPLE MACBOOK AIR 13” M3/512GB/16GB,ZARUKA APPLE 2027" width="170" height="128"></a>
+<span class=nadpis><a href="https://pc.bazos.cz/inzerat/217044730/novy-apple-macbook-air-13-m3512gb16gbzaruka-apple-2027.php">NOVÝ APPLE MACBOOK AIR 13” M3/512GB/16GB,ZARUKA APPLE 2027</a></span><span class=velikost10> - <span title="TOP 4x Platí do 24.4. 2026" class="ztop">TOP</span> - [9.4. 2026]</span><br>
+<div class=popis>ID: 512
+Prodám nový Apple MacBook Air 13” v barvě space gray (šedý), plně funkční, neblokovaný. S Českou klávesnicí
+
+Záruka: 8.2.2027 celosvětová u Apple
+
+Procesor: M3
+Ram: 16GB
+Úložiště: 512GB
+Baterie: 100% (3x nabitý)
+Vše původní - originál, nerozebírán!
+
+MacBook je ve stavu jako na fot ...</div><br><br>
+</div>
+<div class="inzeratycena"><b><span translate="no">  21 499 Kč</span></b></div>
+<div class="inzeratylok">Praha 5<br>150 00</div>
+<div class="inzeratyview">158 x</div>
+<div class="inzeratyakce">
+<span onclick="odeslatakci('spam','217044730');return false;" class="akce paction">Označit špatný inzerát</span> <span onclick="odeslatakci('category','217044730');return false;" class="akce paction">Chybnou kategorii</span> <span onclick="odeslatakci('rating','7982146','7322975','CEL%C3%81+NAB%C3%8DDKA+ZDE%3A');return false;" class="akce paction">Ohodnotit uživatele</span> <span onclick="odeslatakci('edit','217044730','pc');return false;" class="akce paction">Smazat/Upravit/Topovat</span>
+</div>
+</div>
+
+<div class="inzeraty inzeratyflex">
+<div class="inzeratynadpis"><a href="https://pc.bazos.cz/inzerat/217044582/novy-apple-macbook-air-13-m38gb256gbzaruka-apple-2027.php"><img src="https://www.bazos.cz/img/1t/582/217044582.jpg?t=1775119916" class="obrazek" alt="NOVÝ APPLE MACBOOK AIR 13 M3/8GB/256GB,ZARUKA APPLE 2027" width="170" height="128"></a>
+<span class=nadpis><a href="https://pc.bazos.cz/inzerat/217044582/novy-apple-macbook-air-13-m38gb256gbzaruka-apple-2027.php">NOVÝ APPLE MACBOOK AIR 13 M3/8GB/256GB,ZARUKA APPLE 2027</a></span><span class=velikost10> - <span title="TOP 4x Platí do 24.4. 2026" class="ztop">TOP</span> - [9.4. 2026]</span><br>
+<div class=popis>ID: 541
+Prodám nový Apple MacBook Air 13” v barvě Midnight (černý), plně funkční, neblokovaný. S Českou klávesnicí
+
+Záruka do 8.2.2027 celosvětová u Apple
+
+Procesor: M3
+Ram: 8GB
+Úložiště: 256GB
+Baterie: 100% (3x nabitý)
+Vše původní - originál, nerozebírán!
+
+MacBook je ve stavu jako na fot ...</div><br><br>
+</div>
+<div class="inzeratycena"><b><span translate="no">  16 999 Kč</span></b></div>
+<div class="inzeratylok">Praha 5<br>150 00</div>
+<div class="inzeratyview">338 x</div>
+<div class="inzeratyakce">
+<span onclick="odeslatakci('spam','217044582');return false;" class="akce paction">Označit špatný inzerát</span> <span onclick="odeslatakci('category','217044582');return false;" class="akce paction">Chybnou kategorii</span> <span onclick="odeslatakci('rating','7982146','7322975','CEL%C3%81+NAB%C3%8DDKA+ZDE%3A');return false;" class="akce paction">Ohodnotit uživatele</span> <span onclick="odeslatakci('edit','217044582','pc');return false;" class="akce paction">Smazat/Upravit/Topovat</span>
+</div>
+</div>
+
+<div class="inzeraty inzeratyflex">
+<div class="inzeratynadpis"><a href="https://pc.bazos.cz/inzerat/217044109/apple-macbook-air-13-2018-i5128gb8gb.php"><img src="https://www.bazos.cz/img/1t/109/217044109.jpg?t=1775487812" class="obrazek" alt="APPLE MACBOOK AIR 13” 2018 i5/128GB/8GB" width="170" height="128"></a>
+<span class=nadpis><a href="https://pc.bazos.cz/inzerat/217044109/apple-macbook-air-13-2018-i5128gb8gb.php">APPLE MACBOOK AIR 13” 2018 i5/128GB/8GB</a></span><span class=velikost10> - <span title="TOP 4x Platí do 24.4. 2026" class="ztop">TOP</span> - [9.4. 2026]</span><br>
+<div class=popis>ID: 554
+Prodám Apple MacBook Air 2018 v barvě space gray (šedý), plně funkční, neblokovaný, s českou klávesnicí
+
+Procesor: i5 1.6Ghz Dual-Core
+Ram: 8GB
+Úložiště: 128GB
+
+MacBook je ve stavu jako na fotografiich
+
+Příslušenství:
+Nabíječka
+
+CENA JE PEVNÁ
+
+NA MACBOOK POSKYTUJI MĚSÍČNÍ ZARUK ...</div><br><br>
+</div>
+<div class="inzeratycena"><b><span translate="no">  5 499 Kč</span></b></div>
+<div class="inzeratylok">Praha 5<br>150 00</div>
+<div class="inzeratyview">420 x</div>
+<div class="inzeratyakce">
+<span onclick="odeslatakci('spam','217044109');return false;" class="akce paction">Označit špatný inzerát</span> <span onclick="odeslatakci('category','217044109');return false;" class="akce paction">Chybnou kategorii</span> <span onclick="odeslatakci('rating','7982146','7322975','CEL%C3%81+NAB%C3%8DDKA+ZDE%3A');return false;" class="akce paction">Ohodnotit uživatele</span> <span onclick="odeslatakci('edit','217044109','pc');return false;" class="akce paction">Smazat/Upravit/Topovat</span>
+</div>
+</div>
+
+<div class="inzeraty inzeratyflex">
+<div class="inzeratynadpis"><a href="https://pc.bazos.cz/inzerat/216566348/novy-apple-macbook-air-136-m3256gb16gbbaterie-100.php"><img src="https://www.bazos.cz/img/1t/348/216566348.jpg?t=1774959721" class="obrazek" alt="ZÁNOVNÍ APPLE MACBOOK AIR 13.6” M3/256GB/16GB/BATERIE 100%" width="170" height="128"></a>
+<span class=nadpis><a href="https://pc.bazos.cz/inzerat/216566348/novy-apple-macbook-air-136-m3256gb16gbbaterie-100.php">ZÁNOVNÍ APPLE MACBOOK AIR 13.6” M3/256GB/16GB/BATERIE 100%</a></span><span class=velikost10> - <span title="TOP 3x Platí do 9.4. 2026" class="ztop">TOP</span> - [9.4. 2026]</span><br>
+<div class=popis>ID: 533
+Apple MacBook Air 13,6” M3 černý - Midnight , plně funkční, neblokovaný. S českou klávesnicí
+
+Procesor: M3
+Ram: 16GB
+Úložiště: 256GB
+Baterie má kondici - 100%. Pouze 70x nabitý
+
+Příslušenství:
+Nabíječka
+
+NA MACBOOK POSKYTUJI MĚSÍČNÍ ZÁRUKU
+
+CENA JE PEVNÁ
+
+Osobní předání v Praz ...</div><br><br>
+</div>
+<div class="inzeratycena"><b><span translate="no">  17 999 Kč</span></b></div>
+<div class="inzeratylok">Praha 7<br>170 00</div>
+<div class="inzeratyview">619 x</div>
+<div class="inzeratyakce">
+<span onclick="odeslatakci('spam','216566348');return false;" class="akce paction">Označit špatný inzerát</span> <span onclick="odeslatakci('category','216566348');return false;" class="akce paction">Chybnou kategorii</span> <span onclick="odeslatakci('rating','7982146','7322975','CEL%C3%81+NAB%C3%8DDKA+ZDE%3A');return false;" class="akce paction">Ohodnotit uživatele</span> <span onclick="odeslatakci('edit','216566348','pc');return false;" class="akce paction">Smazat/Upravit/Topovat</span>
+</div>
+</div>
+
+<div class="inzeraty inzeratyflex">
+<div class="inzeratynadpis"><a href="https://mobil.bazos.cz/inzerat/216565872/apple-watch-10-46mm-zlaty-titan-baterie-99-zaruka.php"><img src="https://www.bazos.cz/img/1t/872/216565872.jpg?t=1774791135" class="obrazek" alt="APPLE WATCH 10 46MM ZLATÝ TITAN, BATERIE 99%, ZÁRUKA" width="170" height="128"></a>
+<span class=nadpis><a href="https://mobil.bazos.cz/inzerat/216565872/apple-watch-10-46mm-zlaty-titan-baterie-99-zaruka.php">APPLE WATCH 10 46MM ZLATÝ TITAN, BATERIE 99%, ZÁRUKA</a></span><span class=velikost10> - <span title="TOP 2x Platí do 4.4. 2026" class="ztop">TOP</span> - [4.4. 2026]</span><br>
+<div class=popis>Prodám minimálně nošené hodinky Apple Watch 10 46mm GPS+LTE zlatý titan ( podpora e-sim)
+balení: Hodinky, pásek - originál milánský tah, nabíječka
+
+Hodinky jsou plně funkční, a jsou připraveny pro nového uživatele
+
+Není problém vše vyzkoušet při osobním předání
+
+Záruka: 1 měsíc
+
+MOŽNO ZASLA ...</div><br><br>
+</div>
+<div class="inzeratycena"><b><span translate="no">  8 999 Kč</span></b></div>
+<div class="inzeratylok">Praha 7<br>170 00</div>
+<div class="inzeratyview">313 x</div>
+<div class="inzeratyakce">
+<span onclick="odeslatakci('spam','216565872');return false;" class="akce paction">Označit špatný inzerát</span> <span onclick="odeslatakci('category','216565872');return false;" class="akce paction">Chybnou kategorii</span> <span onclick="odeslatakci('rating','7982146','7322975','CEL%C3%81+NAB%C3%8DDKA+ZDE%3A');return false;" class="akce paction">Ohodnotit uživatele</span> <span onclick="odeslatakci('edit','216565872','mobil');return false;" class="akce paction">Smazat/Upravit/Topovat</span>
+</div>
+</div>
+<br>
+
+</div></div><br>
+
+&copy;2026 Bazoš -  <b>Inzerce, Bazar</b><br>
+<a href="https://www.bazos.cz/napoveda.php">Nápověda</a>, <a href="https://www.bazos.cz/dotazy.php">Dotazy</a>, <a href="https://www.bazos.cz/hodnoceni.php">Hodnocení</a>, <a href="https://www.bazos.cz/kontakt.php">Kontakt</a>, <a href="https://www.bazos.cz/reklama.php">Reklama</a>, <a href="https://www.bazos.cz/podminky.php">Podmínky</a>, <a href="https://www.bazos.cz/ochrana-udaju.php">Ochrana údajů</a>, <a href="https://www.bazos.cz/rss.php">RSS</a>, <form name="formvkm" id="formvkm" method="post" style="display: inline;"><input type="hidden" name="vkm" value="m"><input type="submit" class="vkm" value="Mobilní verze"></form><br>
+Inzeráty celkem:<b>
+1627963</b>, inzerce za 24 hodin: <b>60897</b><br><br>
+<a href="https://www.bazos.cz/mapa-kategorie.php">Mapa kategorií</a>, <a href="https://www.bazos.cz/mapa-search.php">Nejvyhledávanější výrazy</a>, Tmavý motiv: <form name="formdark" action="https://www.bazos.cz" method="post" style="display: inline;"><input type="hidden" name="darkmode" value="1"><input type="submit" class="vkm" value="Vypnuto"></form><br>
+Země: <a href="https://www.bazos.cz">Česká republika</a>, <a href="https://www.bazos.sk">Slovensko</a>, <a href="https://www.bazos.pl">Polsko</a>, <a href="https://www.bazos.at">Rakousko</a>
+<br>
+<br>
+</div>
+
+<script src="https://www.bazos.cz/cookie-consent.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+cookieconsent.run({"notice_banner_type":"simple","consent_type":"express","palette":"light","language":"cs","page_load_consent_levels":["strictly-necessary"],"notice_banner_reject_button_hide":false,"preferences_center_close_button_hide":false,"page_refresh_confirmation_buttons":false,"cookie_domain": "bazos.cz"});
+});
+</script>
+<a href="#" id="open_preferences_center"> </a>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NZW1QTHKBB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+});
+
+  gtag('config', 'G-NZW1QTHKBB');
+</script>
+</body>
+</html>

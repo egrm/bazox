@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<title>Mapa kategorií | Bazos.cz</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="description" content="Bezplatná inzerce na internetu - kupte si nový byt nebo prodejte staré auto, to vše zvládne náš Bazos. O vlastníkovi serveru.">
+<meta name="google-play-app" content="app-id=cz.ackee.bazos">
+<meta name="apple-itunes-app" content="app-id=1195042966">
+<meta property="fb:admins" content="1055875657">
+<meta property="og:image" content="https://www.bazos.cz/obrazky/bazoslogoface.png">
+<link rel="stylesheet" href="https://www.bazos.cz/bazos67hp.css" type="text/css"><link rel="preload" as="image" href="https://www.bazos.cz/obrazky/bazos.svg">
+<link rel="icon" href="https://www.bazos.cz/favicon.svg" type="image/svg+xml">
+<link rel="icon" HREF="https://www.bazos.cz/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="https://www.bazos.cz/apple-touch-icon.png">
+<link rel="search" type="application/opensearchdescription+xml" href="https://www.bazos.cz/search.xml" title="Bazoš.cz">
+<script>
+var xhr = new XMLHttpRequest();
+var naseptavac_value = '';
+function naseptavac(value) {
+  if (value=='')  {
+  	naseptavac_value = '';
+  	document.getElementById('vysledek').innerHTML='';
+  	}
+else {
+	if (naseptavac_value == value) {
+		return false;
+	}
+	naseptavac_value = value;
+	setTimeout(function () {
+		if (naseptavac_value != value) {
+			return false;
+		}
+		xhr.onreadystatechange = function() {
+ 		 if (this.readyState == 4 && naseptavac_value == value){
+				document.getElementById('vysledek').innerHTML = this.responseText;
+			}
+ 		 };
+		xhr.open("POST", '/suggest.php');
+		xhr.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+		xhr.send('rubnas=HP&qnas='+encodeURIComponent(naseptavac_value));
+	}, 250);
+}
+}
+
+var naseptavacpsc_value = '';
+function naseptavacpsc(value) {
+  if (value=='')  {
+  	naseptavacpsc_value = '';
+  	document.getElementById('vysledekpsc').innerHTML='<table cellpadding=\"3\" cellspacing=\"0\" class=\"tablenaspsc\"><tr><td class=\"act\" onclick=\"getLocation();\"><b>Inzeráty v okolí</b></td></tr></table>';
+  	}
+else {
+	if (naseptavacpsc_value == value) {
+		return false;
+	}
+	naseptavacpsc_value = value;
+	setTimeout(function () {
+		if (naseptavacpsc_value != value) {
+			return false;
+		}
+		xhr.onreadystatechange = function() {
+ 		 if (this.readyState == 4 && naseptavacpsc_value == value){
+				document.getElementById('vysledekpsc').innerHTML = this.responseText;
+			}
+ 		 };
+		xhr.open("POST", '/suggestpsc.php');
+		xhr.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+		xhr.send('qnaspsc='+encodeURIComponent(naseptavacpsc_value));
+	}, 250);
+}
+}
+
+function getLocation() {
+if (navigator.geolocation) {navigator.geolocation.getCurrentPosition(showPosition);}
+else {document.getElementById('hlokalita').value = '';}
+}
+function showPosition(position) {
+		xhr.onreadystatechange = function() {
+ 		 if (this.readyState == 4){
+				document.getElementById('hlokalita').value = this.responseText;
+				document.forms['formt'].submit();
+			}
+ 		 };
+		xhr.open("POST", '/zip.php');
+		xhr.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+		xhr.send('latitude='+encodeURIComponent(position.coords.latitude)+'&longitude='+encodeURIComponent(position.coords.longitude));
+}
+
+function odeslatakci(postaction,value1,value2,value3) {
+document.getElementById('postaction').value = postaction;
+document.getElementById("postv1").value = value1;
+document.getElementById("postv2").value = value2;
+document.getElementById("postv3").value = value3;
+document.formaction.submit();
+}
+</script>
+</head>
+
+<body>
+
+<div class="sirka">
+
+
+<div class="listalogor">
+<div class="listalogol"><a href="https://www.bazos.cz/" title="Bazos.cz - Inzerce, bazar"><img src="https://www.bazos.cz/obrazky/bazos.svg" width="199" height="34" alt="Bazos.cz - Inzerce, inzeráty"></a></div>
+<div class="listalogom"> <b>... inzerce pro každého</b></div>
+<div class="listalogop"><a href="https://www.bazos.cz/oblibene.php"><b>Oblíbené inzeráty</b></a> <a href="https://www.bazos.cz/moje-inzeraty.php"><b>Moje inzeráty</b></a> <a href="/pridat-inzerat.php"><b><span class=pridati>Přidat inzerát</span></b></a></div>
+</div>
+
+<form name="formt" id="formt" method=get action="/search.php">
+<div class="listah">
+<div class="rubriky">
+<b>
+Co: <span class=vysokoli><span id="vysledek"></span><input type="search" onkeyup="naseptavac(this.value);" id=hledat name=hledat size="17" maxlength="256" value="" autocomplete="off" title="Co? Vyhledávaný výraz" ></span>
+
+<select name="rubriky" onchange='this.form.submit();' title="Vyber rubriku">
+<option value="www" selected>Všechny rubriky</option>
+<option value="auto">Auto</option>
+<option value="deti">Děti</option>
+<option value="dum">Dům a zahrada</option>
+<option value="elektro">Elektro</option>
+<option value="foto">Foto</option>
+<option value="hudba">Hudba</option>
+<option value="knihy">Knihy</option>
+<option value="mobil">Mobily</option>
+<option value="motorky">Motorky</option>
+<option value="nabytek">Nábytek</option>
+<option value="obleceni">Oblečení</option>
+<option value="pc">PC</option>
+<option value="prace">Práce</option>
+<option value="reality">Reality</option>
+<option value="sluzby">Služby</option>
+<option value="sport">Sport</option>
+<option value="stroje">Stroje</option>
+<option value="vstupenky">Vstupenky</option>
+<option value="zvirata">Zvířata</option>
+<option value="ostatni">Ostatní</option>
+</select>
+
+Lokalita: <span class=vysokolipsc><span id="vysledekpsc"></span><input type="search" name="hlokalita" id="hlokalita" onkeyup="naseptavacpsc(this.value);" onclick="naseptavacpsc(this.value);" value="" size="4" maxlength="25" autocomplete="off" title="Kde? PSČ (místo)" style="-webkit-appearance: none;"></span>
+Okolí: <input name="humkreis" title="Okolí v km" value="25" size="3" style="width: 25px;"> km
+Cena od: <input name=cenaod title="Cena od Kč" maxlength="12" size="5" value=""> - do: <input name=cenado title="Cena do Kč" maxlength="12" size="5" value=""> Kč <input type="submit" name="Submit" value="Hledat">
+<input type="hidden" name="order" id="order"><input type="hidden" name="kitx" value="ano"></b>
+</div>
+</div>
+</form>
+<div class="drobky"><a href="https://www.bazos.cz/" title="Inzerce Bazoš">Hlavní stránka</a> > <h1 class="nadpiskategorie">Mapa kategorií</h1></div><br>
+
+
+<div class="flexmain"><div class="menuleft"><div class="nadpismenu">Inzerce</div>
+<div class="barvalmenu">
+<div class="barvaleva">
+<div align="center">
+
+<br>
+<a href="https://auto.bazos.cz/"><b>Auto</b></a>
+Inzeráty Celkem: 432562<br>
+Za 24 hodin: 23140<br><br>
+
+<br>
+<a href="https://deti.bazos.cz/"><b>Děti</b></a>
+Inzeráty Celkem: 162807<br>
+Za 24 hodin: 3234<br><br>
+
+<br>
+<a href="https://dum.bazos.cz/"><b>Dům a zahrada</b></a>
+Inzeráty Celkem: 124582<br>
+Za 24 hodin: 3959<br><br>
+
+<br>
+<a href="https://elektro.bazos.cz/"><b>Elektro</b></a>
+Inzeráty Celkem: 76956<br>
+Za 24 hodin: 2221<br><br>
+
+<br>
+<a href="https://foto.bazos.cz/"><b>Foto</b></a>
+Inzeráty Celkem: 13159<br>
+Za 24 hodin: 445<br><br>
+
+<br>
+<a href="https://hudba.bazos.cz/"><b>Hudba</b></a>
+Inzeráty Celkem: 20529<br>
+Za 24 hodin: 705<br><br>
+
+<br>
+<a href="https://knihy.bazos.cz/"><b>Knihy</b></a>
+Inzeráty Celkem: 41211<br>
+Za 24 hodin: 925<br><br>
+
+<br>
+<a href="https://mobil.bazos.cz/"><b>Mobily</b></a>
+Inzeráty Celkem: 23453<br>
+Za 24 hodin: 999<br><br>
+
+<br>
+<a href="https://motorky.bazos.cz/"><b>Motorky</b></a>
+Inzeráty Celkem: 72657<br>
+Za 24 hodin: 2942<br><br>
+
+<br>
+<a href="https://nabytek.bazos.cz/"><b>Nábytek</b></a>
+Inzeráty Celkem: 73142<br>
+Za 24 hodin: 2424<br><br>
+
+<br>
+<a href="https://obleceni.bazos.cz/"><b>Oblečení</b></a>
+Inzeráty Celkem: 105005<br>
+Za 24 hodin: 2063<br><br>
+
+<br>
+<a href="https://pc.bazos.cz/"><b>PC</b></a>
+Inzeráty Celkem: 50063<br>
+Za 24 hodin: 1942<br><br>
+
+<br>
+<a href="https://prace.bazos.cz/"><b>Práce</b></a>
+Inzeráty Celkem: 6208<br>
+Za 24 hodin: 824<br><br>
+
+<br>
+<a href="https://reality.bazos.cz/"><b>Reality</b></a>
+Inzeráty Celkem: 45273<br>
+Za 24 hodin: 2565<br><br>
+
+<br>
+<a href="https://sluzby.bazos.cz/"><b>Služby</b></a>
+Inzeráty Celkem: 7706<br>
+Za 24 hodin: 864<br><br>
+
+<br>
+<a href="https://sport.bazos.cz/"><b>Sport</b></a>
+Inzeráty Celkem: 94744<br>
+Za 24 hodin: 2772<br><br>
+
+<br>
+<a href="https://stroje.bazos.cz/"><b>Stroje</b></a>
+Inzeráty Celkem: 74332<br>
+Za 24 hodin: 3025<br><br>
+
+<br>
+<a href="https://vstupenky.bazos.cz/"><b>Vstupenky</b></a>
+Inzeráty Celkem: 2299<br>
+Za 24 hodin: 153<br><br>
+
+<br>
+<a href="https://zvirata.bazos.cz/"><b>Zvířata</b></a>
+Inzeráty Celkem: 38233<br>
+Za 24 hodin: 1913<br><br>
+
+<br>
+<a href="https://ostatni.bazos.cz/"><b>Ostatní</b></a>
+Inzeráty Celkem: 163042<br>
+Za 24 hodin: 3782<br><br>
+
+
+
+</div>
+</div></div>
+<br><br>
+
+
+
+<br><div class="mobilskryt" style="text-align: center;">
+<a style="font-size: 13px;text-decoration: none;color:#000000;" href="https://www.jasminka.cz/kniha/clemens-kuby-leceni-zazrak-v-nas.html" target="_blank" rel=”nofollow”><b>Knihkupectví Jasmínka</b><br>
+<span style="font-size: 13px;text-decoration: none;color:#ff6600;">
+<span style="color:#000000;">Clemens Kuby:</span> Léčení - Zázrak v nás<br><img src="https://www.jasminka.cz/images/v/lecenizv.jpg" width="100" alt="Knihkupectví Jasmínka" title="Knihkupectví Jasmínka" style="border: 1px solid Black;margin: 4px;">
+<br>
+<img src="https://www.bazos.cz/kosik.svg" alt="Jasminka" height="22" style="border: 0px;"> koupit</span></a></div>
+
+</div><div class="maincontent">
+
+<div class="bilytext">
+
+<div class="mapaflex"><div class="mapaflexcell"><picture><source srcset="/obrazky/auto.webp" type="image/webp"><source srcset="/obrazky/auto.png" type="image/jpeg"><img src="/obrazky/zvirata.png" class="mapaimg" alt="Auto"></picture><span class="maparubriky"><a href="https://auto.bazos.cz/">Auto</a></span><br><a href="https://auto.bazos.cz//">Osobní auta</a><br><a href="https://auto.bazos.cz/alfa/">Alfa Romeo</a><br><a href="https://auto.bazos.cz/audi/">Audi</a><br><a href="https://auto.bazos.cz/bmw/">BMW</a><br><a href="https://auto.bazos.cz/chevrolet/">Chevrolet</a><br><a href="https://auto.bazos.cz/citroen/">Citroën</a><br><a href="https://auto.bazos.cz/dacia/">Dacia</a><br><a href="https://auto.bazos.cz/fiat/">Fiat</a><br><a href="https://auto.bazos.cz/ford/">Ford</a><br><a href="https://auto.bazos.cz/honda/">Honda</a><br><a href="https://auto.bazos.cz/hyundai/">Hyundai</a><br><a href="https://auto.bazos.cz/kia/">Kia</a><br><a href="https://auto.bazos.cz/mazda/">Mazda</a><br><a href="https://auto.bazos.cz/mercedes/">Mercedes-Benz</a><br><a href="https://auto.bazos.cz/mitsubishi/">Mitsubishi</a><br><a href="https://auto.bazos.cz/nissan/">Nissan</a><br><a href="https://auto.bazos.cz/opel/">Opel</a><br><a href="https://auto.bazos.cz/peugeot/">Peugeot</a><br><a href="https://auto.bazos.cz/renault/">Renault</a><br><a href="https://auto.bazos.cz/seat/">Seat</a><br><a href="https://auto.bazos.cz/suzuki/">Suzuki</a><br><a href="https://auto.bazos.cz/skoda/">Škoda</a><br><a href="https://auto.bazos.cz/toyota/">Toyota</a><br><a href="https://auto.bazos.cz/volkswagen/">Volkswagen</a><br><a href="https://auto.bazos.cz/volvo/">Volvo</a><br><a href="https://auto.bazos.cz/havarovana/">Havarovaná</a><br><a href="https://auto.bazos.cz/ostatni/">Ostatní značky</a><br><a href="https://auto.bazos.cz/nahradnidily/">Náhradní díly</a><br><a href="https://auto.bazos.cz/pneumatiky/">Pneumatiky, kola</a><br><a href="https://auto.bazos.cz/prislusenstvi/">Příslušenství</a><br><a href="https://auto.bazos.cz/tuning/">Tuning</a><br><a href="https://auto.bazos.cz/veterani/">Veteráni</a><br><a href="https://auto.bazos.cz//">Užitková vozidla</a><br><a href="https://auto.bazos.cz/autobusy/">Autobusy</a><br><a href="https://auto.bazos.cz/dodavka/">Dodávky</a><br><a href="https://auto.bazos.cz/karavany/">Karavany, vozíky</a><br><a href="https://auto.bazos.cz/mikrobus/">Mikrobusy</a><br><a href="https://auto.bazos.cz/nakladni/">Nákladní auta</a><br><a href="https://auto.bazos.cz/pickup/">Pick-up</a><br><a href="https://auto.bazos.cz/ostatniuzitkova/">Ostatní užitková</a><br><a href="https://auto.bazos.cz/havarovanauzitkova/">Havarovaná užitková</a><br><a href="https://auto.bazos.cz/nahradnidilyuzitkova/">Náhradní díly užitková</a><br></div><br><div class="mapaflexcell"><picture><source srcset="/obrazky/deti.webp" type="image/webp"><source srcset="/obrazky/deti.png" type="image/jpeg"><img src="/obrazky/zvirata.png" class="mapaimg" alt="Děti"></picture><span class="maparubriky"><a href="https://deti.bazos.cz/">Děti</a></span><br><a href="https://deti.bazos.cz/autosedacky/">Autosedačky</a><br><a href="https://deti.bazos.cz/chuvicky/">Baby monitory, chůvičky</a><br><a href="https://deti.bazos.cz/hracky/">Hračky</a><br><a href="https://deti.bazos.cz/choditka/">Chodítka a hopsadla</a><br><a href="https://deti.bazos.cz/kocarky/">Kočárky</a><br><a href="https://deti.bazos.cz/kojenecke/">Kojenecké potřeby</a><br><a href="https://deti.bazos.cz/kola/">Kola</a><br><a href="https://deti.bazos.cz/lego/">Lego</a><br><a href="https://deti.bazos.cz/nabytek/">Nábytek pro děti</a><br><a href="https://deti.bazos.cz/nositka/">Nosítka</a><br><a href="https://deti.bazos.cz/odrazedla/">Odrážedla</a><br><a href="https://deti.bazos.cz/sedacky/">Sedačky na kolo</a><br><a href="https://deti.bazos.cz/sportovni/">Sportovní potřeby</a><br><a href="https://deti.bazos.cz/skolni/">Školní potřeby</a><br><a href="https://deti.bazos.cz/ostatni/">Ostatní</a><br><a href="https://deti.bazos.cz//">Oblečení</a><br><a href="https://deti.bazos.cz/dupacky/">Body, dupačky a overaly</a><br><a href="https://deti.bazos.cz/bundy/">Bundy a kabátky</a><br><a href="https://deti.bazos.cz/cepice/">Čepice a kloboučky</a><br><a href="https://deti.bazos.cz/kalhoty/">Kalhoty, kraťasy a tepláky</a><br><a href="https://deti.bazos.cz/kombinezy/">Kombinézy</a><br><a href="https://deti.bazos.cz/komplety/">Komplety</a><br><a href="https://deti.bazos.cz/mikiny/">Mikiny a svetry</a><br><a href="https://deti.bazos.cz/obuv/">Obuv</a><br><a href="https://deti.bazos.cz/plavky/">Plavky</a><br><a href="https://deti.bazos.cz/ponozky/">Ponožky a punčocháče</a><br><a href="https://deti.bazos.cz/pyzamka/">Pyžámka a župánky</a><br><a href="https://deti.bazos.cz/rukavice/">Rukavice a šály</a><br><a href="https://deti.bazos.cz/pradlo/">Spodní prádlo</a><br><a href="https://deti.bazos.cz/sukynky/">Sukýnky a šatičky</a><br><a href="https://deti.bazos.cz/tricka/">Trička a košile</a><br><a href="https://deti.bazos.cz/obleceni/">Ostatní oblečení</a><br></div><br><div class="mapaflexcell"><picture><source srcset="/obrazky/dum.webp" type="image/webp"><source srcset="/obrazky/dum.png" type="image/jpeg"><img src="/obrazky/zvirata.png" class="mapaimg" alt="Dům a zahrada"></picture><span class="maparubriky"><a href="https://dum.bazos.cz/">Dům a zahrada</a></span><br><a href="https://dum.bazos.cz/bazeny/">Bazény</a><br><a href="https://dum.bazos.cz/cerpadla/">Čerpadla</a><br><a href="https://dum.bazos.cz/dvere/">Dveře, vrata</a><br><a href="https://dum.bazos.cz/klimatizace/">Klimatizace</a><br><a href="https://dum.bazos.cz/kotle/">Kotle, Kamna, Bojlery</a><br><a href="https://dum.bazos.cz/malotraktory/">Malotraktory, Kultivátory</a><br><a href="https://dum.bazos.cz/michacky/">Míchačky</a><br><a href="https://dum.bazos.cz/naradi/">Nářadí</a><br><a href="https://dum.bazos.cz/okna/">Okna</a><br><a href="https://dum.bazos.cz/pily/">Pily</a><br><a href="https://dum.bazos.cz/radiatory/">Radiátory</a><br><a href="https://dum.bazos.cz/rostliny/">Rostliny</a><br><a href="https://dum.bazos.cz/sekacky/">Sekačky</a><br><a href="https://dum.bazos.cz/snezna/">Sněžná technika</a><br><a href="https://dum.bazos.cz/stavebni/">Stavební materiál</a><br><a href="https://dum.bazos.cz/dilny/">Vybavení dílen</a><br><a href="https://dum.bazos.cz/vysavace/">Vysavače/Foukače</a><br><a href="https://dum.bazos.cz/grily/">Zahradní grily</a><br><a href="https://dum.bazos.cz/technika/">Zahradní technika</a><br><a href="https://dum.bazos.cz/ostatni/">Ostatní</a><br></div><br><div class="mapaflexcell"><picture><source srcset="/obrazky/elektro.webp" type="image/webp"><source srcset="/obrazky/elektro.png" type="image/jpeg"><img src="/obrazky/zvirata.png" class="mapaimg" alt="Elektro"></picture><span class="maparubriky"><a href="https://elektro.bazos.cz/">Elektro</a></span><br><a href="https://elektro.bazos.cz//">Bílá technika</a><br><a href="https://elektro.bazos.cz/digestore/">Digestoře</a><br><a href="https://elektro.bazos.cz/lednicky/">Ledničky</a><br><a href="https://elektro.bazos.cz/mikrovlnky/">Mikrovlnné trouby</a><br><a href="https://elektro.bazos.cz/mrazaky/">Mrazáky</a><br><a href="https://elektro.bazos.cz/mycky/">Myčky</a><br><a href="https://elektro.bazos.cz/pracky/">Pračky</a><br><a href="https://elektro.bazos.cz/sporaky/">Sporáky</a><br><a href="https://elektro.bazos.cz/susicky/">Sušičky</a><br><a href="https://elektro.bazos.cz/ostatnibila/">Ostatní - bílá</a><br><a href="https://elektro.bazos.cz//">Audio Video</a><br><a href="https://elektro.bazos.cz/autoradia/">Autorádia</a><br><a href="https://elektro.bazos.cz/kina/">Domácí kina</a><br><a href="https://elektro.bazos.cz/hifi/">Hifi systémy, Rádia</a><br><a href="https://elektro.bazos.cz/projektory/">Projektory</a><br><a href="https://elektro.bazos.cz/repro/">Repro soustavy</a><br><a href="https://elektro.bazos.cz/sluchatka/">Sluchátka</a><br><a href="https://elektro.bazos.cz/televizory/">Televize</a><br><a href="https://elektro.bazos.cz/dvd/">Video, DVD přehrávače</a><br><a href="https://elektro.bazos.cz/zesilovace/">Zesilovače</a><br><a href="https://elektro.bazos.cz/ostatniav/">Ostatní audio video</a><br><a href="https://elektro.bazos.cz//">Drobné elektro</a><br><a href="https://elektro.bazos.cz/epilatory/">Epilátory, Depilátory</a><br><a href="https://elektro.bazos.cz/feny/">Fény, Kulmy</a><br><a href="https://elektro.bazos.cz/holici/">Holící strojky</a><br><a href="https://elektro.bazos.cz/kavovary/">Kávovary</a><br><a href="https://elektro.bazos.cz/nabijecky/">Nabíječky baterií</a><br><a href="https://elektro.bazos.cz/slehace/">Ruční šlehače, Mixéry</a><br><a href="https://elektro.bazos.cz/lampy/">Svítidla, Lampy</a><br><a href="https://elektro.bazos.cz/sicistroje/">Šicí stroje</a><br><a href="https://elektro.bazos.cz/vysavace/">Vysavače</a><br><a href="https://elektro.bazos.cz/vysilacky/">Vysílačky</a><br><a href="https://elektro.bazos.cz/zvlhcovace/">Zvlhčovače vzduchu</a><br><a href="https://elektro.bazos.cz/zehlicky/">Žehličky</a><br><a href="https://elektro.bazos.cz/nastroje/">Ostatní drobné</a><br></div><br><div class="mapaflexcell"><picture><source srcset="/obrazky/foto.webp" type="image/webp"><source srcset="/obrazky/foto.png" type="image/jpeg"><img src="/obrazky/zvirata.png" class="mapaimg" alt="Foto"></picture><span class="maparubriky"><a href="https://foto.bazos.cz/">Foto</a></span><br><a href="https://foto.bazos.cz/kinofilm/">Analogové fotoaparáty</a><br><a href="https://foto.bazos.cz/digitalni/">Digitální fotoaparáty</a><br><a href="https://foto.bazos.cz/drony/">Drony</a><br><a href="https://foto.bazos.cz/videokamery/">Videokamery</a><br><a href="https://foto.bazos.cz/zrcadlovky/">Zrcadlovky</a><br><a href="https://foto.bazos.cz//">Příslušenství</a><br><a href="https://foto.bazos.cz/baterie/">Baterie</a><br><a href="https://foto.bazos.cz/blesky/">Blesky a osvětlení</a><br><a href="https://foto.bazos.cz/brasny/">Brašny a pouzdra</a><br><a href="https://foto.bazos.cz/kabely/">Datové kabely</a><br><a href="https://foto.bazos.cz/filtry/">Filtry</a><br><a href="https://foto.bazos.cz/nabijecky/">Nabíječky baterií</a><br><a href="https://foto.bazos.cz/objektivy/">Objektivy</a><br><a href="https://foto.bazos.cz/karty/">Paměťové karty</a><br><a href="https://foto.bazos.cz/stativy/">Stativy</a><br><a href="https://foto.bazos.cz/ostatni/">Ostatní</a><br></div><br><div class="mapaflexcell"><picture><source srcset="/obrazky/hudba.webp" type="image/webp"><source srcset="/obrazky/hudba.png" type="image/jpeg"><img src="/obrazky/zvirata.png" class="mapaimg" alt="Hudba"></picture><span class="maparubriky"><a href="https://hudba.bazos.cz/">Hudba</a></span><br><a href="https://hudba.bazos.cz/bici/">Bicí nástroje</a><br><a href="https://hudba.bazos.cz/dechove/">Dechové nástroje</a><br><a href="https://hudba.bazos.cz/klavesove/">Klávesové nástroje</a><br><a href="https://hudba.bazos.cz/smyccove/">Smyčcové nástroje</a><br><a href="https://hudba.bazos.cz/strunne/">Strunné nástroje</a><br><a href="https://hudba.bazos.cz/nastroje/">Ostatní nástroje</a><br><a href="https://hudba.bazos.cz/nahravky/">DVD, CD, MC, LP</a><br><a href="https://hudba.bazos.cz/skupiny/">Hudebníci a skupiny</a><br><a href="https://hudba.bazos.cz/koncerty/">Koncerty</a><br><a href="https://hudba.bazos.cz/noty/">Noty, texty</a><br><a href="https://hudba.bazos.cz/svetelna/">Světelná technika</a><br><a href="https://hudba.bazos.cz/zkusebny/">Zkušebny</a><br><a href="https://hudba.bazos.cz/zvukova/">Zvuková technika</a><br><a href="https://hudba.bazos.cz/ostatni/">Ostatní</a><br></div><br><div class="mapaflexcell"><picture><source srcset="/obrazky/knihy.webp" type="image/webp"><source srcset="/obrazky/knihy.png" type="image/jpeg"><img src="/obrazky/zvirata.png" class="mapaimg" alt="Knihy"></picture><span class="maparubriky"><a href="https://knihy.bazos.cz/">Knihy</a></span><br><a href="https://knihy.bazos.cz//">Beletrie</a><br><a href="https://knihy.bazos.cz/beletrie/">Beletrie</a><br><a href="https://knihy.bazos.cz/detektivky/">Detektivky, thrillery</a><br><a href="https://knihy.bazos.cz/historicke/">Historické romány</a><br><a href="https://knihy.bazos.cz/zabavna/">Humor</a><br><a href="https://knihy.bazos.cz/zeny/">Knihy pro ženy</a><br><a href="https://knihy.bazos.cz/komiksy/">Komiksy</a><br><a href="https://knihy.bazos.cz/poezie/">Poezie</a><br><a href="https://knihy.bazos.cz/scifi/">Sci-fi, Fantasy</a><br><a href="https://knihy.bazos.cz/zivotopisy/">Životopisy</a><br><a href="https://knihy.bazos.cz//">Pro děti a mládež</a><br><a href="https://knihy.bazos.cz/nejmensi/">Pro nejmenší</a><br><a href="https://knihy.bazos.cz/detska/">Pro děti</a><br><a href="https://knihy.bazos.cz/mladez/">Pro mládež</a><br><a href="https://knihy.bazos.cz//">Naučná a odborná</a><br><a href="https://knihy.bazos.cz/mapy/">Cestování, mapy</a><br><a href="https://knihy.bazos.cz/vztahy/">Dítě, rodina a vztahy</a><br><a href="https://knihy.bazos.cz/encyklopedie/">Encyklopedie</a><br><a href="https://knihy.bazos.cz/esoterika/">Esoterika</a><br><a href="https://knihy.bazos.cz/hobby/">Hobby, odborné knihy</a><br><a href="https://knihy.bazos.cz/kucharky/">Kuchařky</a><br><a href="https://knihy.bazos.cz/pocitacova/">Počítačová literatura</a><br><a href="https://knihy.bazos.cz/rozvoj/">Rozvoj osobnosti</a><br><a href="https://knihy.bazos.cz/ucebnicezs/">Učebnice, skripta - ZŠ</a><br><a href="https://knihy.bazos.cz/ucebnice/">Učebnice, skripta - SŠ</a><br><a href="https://knihy.bazos.cz/skripta/">Učebnice, skripta - VŠ</a><br><a href="https://knihy.bazos.cz/ucebnicejazykove/">Učebnice, skripta - Jazykové</a><br><a href="https://knihy.bazos.cz/zdravi/">Zdravý životní styl</a><br><a href="https://knihy.bazos.cz//">Ostatní</a><br><a href="https://knihy.bazos.cz/cizojazycna/">Cizojazyčná literatura</a><br><a href="https://knihy.bazos.cz/casopisy/">Časopisy</a><br><a href="https://knihy.bazos.cz/ostatni/">Ostatní</a><br></div><br><div class="mapaflexcell"><picture><source srcset="/obrazky/mobil.webp" type="image/webp"><source srcset="/obrazky/mobil.png" type="image/jpeg"><img src="/obrazky/zvirata.png" class="mapaimg" alt="Mobily"></picture><span class="maparubriky"><a href="https://mobil.bazos.cz/">Mobily</a></span><br><a href="https://mobil.bazos.cz/apple/">Apple</a><br><a href="https://mobil.bazos.cz/google/">Google</a><br><a href="https://mobil.bazos.cz/huawei/">Huawei, Honor</a><br><a href="https://mobil.bazos.cz/motorola/">Motorola, Lenovo</a><br><a href="https://mobil.bazos.cz/nokia/">Nokia, Microsoft</a><br><a href="https://mobil.bazos.cz/realme/">Realme</a><br><a href="https://mobil.bazos.cz/samsung/">Samsung</a><br><a href="https://mobil.bazos.cz/ericsson/">Sony</a><br><a href="https://mobil.bazos.cz/xiaomi/">Xiaomi</a><br><a href="https://mobil.bazos.cz/mobily/">Ostatní značky</a><br><a href="https://mobil.bazos.cz//">Příslušenství</a><br><a href="https://mobil.bazos.cz/baterie/">Baterie</a><br><a href="https://mobil.bazos.cz/bezdratove/">Bezdrátové telefony</a><br><a href="https://mobil.bazos.cz/kabely/">Datové kabely</a><br><a href="https://mobil.bazos.cz/faxy/">Faxy</a><br><a href="https://mobil.bazos.cz/headsety/">Headsety</a><br><a href="https://mobil.bazos.cz/hf/">HF Sady do auta</a><br><a href="https://mobil.bazos.cz/smartwatch/">Chytré hodinky</a><br><a href="https://mobil.bazos.cz/kryty/">Kryty</a><br><a href="https://mobil.bazos.cz/nabijecky/">Nabíječky</a><br><a href="https://mobil.bazos.cz/karty/">Paměťové karty</a><br><a href="https://mobil.bazos.cz/telefony/">Stolní telefony</a><br><a href="https://mobil.bazos.cz/ostatni/">Ostatní</a><br></div><br><div class="mapaflexcell"><picture><source srcset="/obrazky/motorky.webp" type="image/webp"><source srcset="/obrazky/motorky.png" type="image/jpeg"><img src="/obrazky/zvirata.png" class="mapaimg" alt="Motorky"></picture><span class="maparubriky"><a href="https://motorky.bazos.cz/">Motorky</a></span><br><a href="https://motorky.bazos.cz/cestovni/">Cestovní motocykly</a><br><a href="https://motorky.bazos.cz/chopper/">Chopper</a><br><a href="https://motorky.bazos.cz/ctyrkolky/">Čtyřkolky</a><br><a href="https://motorky.bazos.cz/enduro/">Enduro</a><br><a href="https://motorky.bazos.cz/minibike/">Minibike</a><br><a href="https://motorky.bazos.cz/mopedy/">Mopedy</a><br><a href="https://motorky.bazos.cz/silnicni/">Silniční motocykly</a><br><a href="https://motorky.bazos.cz/skutry/">Skútry</a><br><a href="https://motorky.bazos.cz/snezne/">Skútry sněžné</a><br><a href="https://motorky.bazos.cz/vodni/">Skútry vodní</a><br><a href="https://motorky.bazos.cz/trikolky/">Tříkolky</a><br><a href="https://motorky.bazos.cz/veterani/">Veteráni</a><br><a href="https://motorky.bazos.cz/dily/">Náhradní díly</a><br><a href="https://motorky.bazos.cz/helmy/">Oblečení, obuv, helmy</a><br><a href="https://motorky.bazos.cz/ostatni/">Ostatní</a><br></div><br><div class="mapaflexcell"><picture><source srcset="/obrazky/nabytek.webp" type="image/webp"><source srcset="/obrazky/nabytek.png" type="image/jpeg"><img src="/obrazky/zvirata.png" class="mapaimg" alt="Nábytek"></picture><span class="maparubriky"><a href="https://nabytek.bazos.cz/">Nábytek</a></span><br><a href="https://nabytek.bazos.cz/jidelni/">Jídelní kouty</a><br><a href="https://nabytek.bazos.cz/knihovny/">Knihovny</a><br><a href="https://nabytek.bazos.cz/koberce/">Koberce a podlah. krytina</a><br><a href="https://nabytek.bazos.cz/koupelny/">Koupelny</a><br><a href="https://nabytek.bazos.cz/kresla/">Křesla a gauče</a><br><a href="https://nabytek.bazos.cz/kuchyne/">Kuchyně</a><br><a href="https://nabytek.bazos.cz/lampy/">Lampy, osvětlení</a><br><a href="https://nabytek.bazos.cz/loznice/">Ložnice</a><br><a href="https://nabytek.bazos.cz/matrace/">Matrace</a><br><a href="https://nabytek.bazos.cz/obyvaky/">Obývací stěny</a><br><a href="https://nabytek.bazos.cz/postele/">Postele</a><br><a href="https://nabytek.bazos.cz/sedacky/">Sedací soupravy</a><br><a href="https://nabytek.bazos.cz/skrine/">Skříně</a><br><a href="https://nabytek.bazos.cz/stoly/">Stoly</a><br><a href="https://nabytek.bazos.cz/zahradni/">Zahradní nábytek</a><br><a href="https://nabytek.bazos.cz/zidle/">Židle</a><br><a href="https://nabytek.bazos.cz/doplnky/">Doplňky</a><br><a href="https://nabytek.bazos.cz/ostatni/">Ostatní nábytek</a><br></div><br><div class="mapaflexcell"><picture><source srcset="/obrazky/obleceni.webp" type="image/webp"><source srcset="/obrazky/obleceni.png" type="image/jpeg"><img src="/obrazky/zvirata.png" class="mapaimg" alt="Oblečení"></picture><span class="maparubriky"><a href="https://obleceni.bazos.cz/">Oblečení</a></span><br><a href="https://obleceni.bazos.cz/batohy/">Batohy, Kufry</a><br><a href="https://obleceni.bazos.cz/boty/">Boty</a><br><a href="https://obleceni.bazos.cz/bundy/">Bundy a Kabáty</a><br><a href="https://obleceni.bazos.cz/cepice/">Čepice a Šátky</a><br><a href="https://obleceni.bazos.cz/doplnky/">Doplňky</a><br><a href="https://obleceni.bazos.cz/dziny/">Džíny</a><br><a href="https://obleceni.bazos.cz/halenky/">Halenky</a><br><a href="https://obleceni.bazos.cz/hodinky/">Hodinky</a><br><a href="https://obleceni.bazos.cz/kabelky/">Kabelky</a><br><a href="https://obleceni.bazos.cz/kalhoty/">Kalhoty</a><br><a href="https://obleceni.bazos.cz/kosile/">Košile</a><br><a href="https://obleceni.bazos.cz/kozene/">Kožené oděvy</a><br><a href="https://obleceni.bazos.cz/mikiny/">Mikiny</a><br><a href="https://obleceni.bazos.cz/obleky/">Obleky a Saka</a><br><a href="https://obleceni.bazos.cz/plavky/">Plavky</a><br><a href="https://obleceni.bazos.cz/rukavice/">Rukavice a Šály</a><br><a href="https://obleceni.bazos.cz/saty/">Šaty, Kostýmky</a><br><a href="https://obleceni.bazos.cz/sortky/">Šortky</a><br><a href="https://obleceni.bazos.cz/sperky/">Šperky</a><br><a href="https://obleceni.bazos.cz/pradlo/">Spodní prádlo</a><br><a href="https://obleceni.bazos.cz/sportovni/">Sportovní oblečení</a><br><a href="https://obleceni.bazos.cz/sukne/">Sukně</a><br><a href="https://obleceni.bazos.cz/svatebni/">Svatební šaty</a><br><a href="https://obleceni.bazos.cz/tehotenske/">Těhotenské oblečení</a><br><a href="https://obleceni.bazos.cz/svetry/">Svetry</a><br><a href="https://obleceni.bazos.cz/termo/">Termo prádlo</a><br><a href="https://obleceni.bazos.cz/tricka/">Trička, tílka</a><br><a href="https://obleceni.bazos.cz/ostatni/">Ostatní</a><br></div><br><div class="mapaflexcell"><picture><source srcset="/obrazky/ostatni.webp" type="image/webp"><source srcset="/obrazky/ostatni.png" type="image/jpeg"><img src="/obrazky/zvirata.png" class="mapaimg" alt="Ostatní"></picture><span class="maparubriky"><a href="https://ostatni.bazos.cz/">Ostatní</a></span><br><a href="https://ostatni.bazos.cz/numismatika/">Mince, bankovky</a><br><a href="https://ostatni.bazos.cz/modelarstvi/">Modelářství</a><br><a href="https://ostatni.bazos.cz/potraviny/">Potraviny</a><br><a href="https://ostatni.bazos.cz/sberatelstvi/">Sběratelství</a><br><a href="https://ostatni.bazos.cz/sklo/">Sklo, keramika</a><br><a href="https://ostatni.bazos.cz/starozitnosti/">Starožitnosti</a><br><a href="https://ostatni.bazos.cz/umelecke/">Umělecké předměty</a><br><a href="https://ostatni.bazos.cz/zdravi/">Zdraví a krása</a><br><a href="https://ostatni.bazos.cz/filatelie/">Známky, pohlednice</a><br><a href="https://ostatni.bazos.cz/ostatni/">Ostatní</a><br></div><br><div class="mapaflexcell"><picture><source srcset="/obrazky/pc.webp" type="image/webp"><source srcset="/obrazky/pc.png" type="image/jpeg"><img src="/obrazky/zvirata.png" class="mapaimg" alt="PC"></picture><span class="maparubriky"><a href="https://pc.bazos.cz/">PC</a></span><br><a href="https://pc.bazos.cz/chladic/">Chladiče</a><br><a href="https://pc.bazos.cz/cd/">DVD, Blu-ray mechaniky</a><br><a href="https://pc.bazos.cz/gps/">GPS navigace</a><br><a href="https://pc.bazos.cz/graficka/">Grafické karty</a><br><a href="https://pc.bazos.cz/hdd/">Hard disky, SSD</a><br><a href="https://pc.bazos.cz/playstation/">Herní konzole</a><br><a href="https://pc.bazos.cz/volanty/">Herní zařízení</a><br><a href="https://pc.bazos.cz/hry/">Hry</a><br><a href="https://pc.bazos.cz/klavesnice/">Klávesnice</a><br><a href="https://pc.bazos.cz/kopirka/">Kopírovací stroje</a><br><a href="https://pc.bazos.cz/monitor/">LCD monitory</a><br><a href="https://pc.bazos.cz/modem/">Modemy</a><br><a href="https://pc.bazos.cz/mys/">Myši</a><br><a href="https://pc.bazos.cz/notebook/">Notebooky</a><br><a href="https://pc.bazos.cz/pamet/">Paměti</a><br><a href="https://pc.bazos.cz/pc/">PC, Počítače</a><br><a href="https://pc.bazos.cz/procesor/">Procesory</a><br><a href="https://pc.bazos.cz/scaner/">Scanery</a><br><a href="https://pc.bazos.cz/sit/">Síťové prvky</a><br><a href="https://pc.bazos.cz/case/">Skříně, zdroje</a><br><a href="https://pc.bazos.cz/software/">Software</a><br><a href="https://pc.bazos.cz/spotrebni/">Spotřební materiál</a><br><a href="https://pc.bazos.cz/tablet/">Tablety, E-čtečky</a><br><a href="https://pc.bazos.cz/tiskarna/">Tiskárny</a><br><a href="https://pc.bazos.cz/wifi/">Wireless, WiFi</a><br><a href="https://pc.bazos.cz/motherboard/">Základní desky</a><br><a href="https://pc.bazos.cz/ups/">Záložní zdroje</a><br><a href="https://pc.bazos.cz/sound/">Zvukové karty</a><br><a href="https://pc.bazos.cz/ostatni/">Ostatní</a><br></div><br><div class="mapaflexcell"><picture><source srcset="/obrazky/prace.webp" type="image/webp"><source srcset="/obrazky/prace.png" type="image/jpeg"><img src="/obrazky/zvirata.png" class="mapaimg" alt="Práce"></picture><span class="maparubriky"><a href="https://prace.bazos.cz/">Práce</a></span><br><a href="https://prace.bazos.cz/administrativa/">Administrativa</a><br><a href="https://prace.bazos.cz/brigada/">Brigády</a><br><a href="https://prace.bazos.cz/potravinarstvi/">Chemie a potravinářství</a><br><a href="https://prace.bazos.cz/logistika/">Doprava a logistika</a><br><a href="https://prace.bazos.cz/finance/">Finance a ekonomika</a><br><a href="https://prace.bazos.cz/it/">IT a telekomunikace</a><br><a href="https://prace.bazos.cz/management/">Management</a><br><a href="https://prace.bazos.cz/marketing/">Marketing a reklama</a><br><a href="https://prace.bazos.cz/obchod/">Obchod a prodej</a><br><a href="https://prace.bazos.cz/bezpecnost/">Obrana a bezpečnost</a><br><a href="https://prace.bazos.cz/ubytovani/">Pohostinství a ubytování</a><br><a href="https://prace.bazos.cz/domacnost/">Práce v domácnosti</a><br><a href="https://prace.bazos.cz/pravo/">Právo, legislativa</a><br><a href="https://prace.bazos.cz/prumysl/">Průmysl a výroba</a><br><a href="https://prace.bazos.cz/remeslo/">Řemeslné práce</a><br><a href="https://prace.bazos.cz/sluzby/">Servis a služby</a><br><a href="https://prace.bazos.cz/stavebnictvi/">Stavebnictví</a><br><a href="https://prace.bazos.cz/technika/">Technika a energetika</a><br><a href="https://prace.bazos.cz/tisk/">Tisk a polygrafie</a><br><a href="https://prace.bazos.cz/vyzkum/">Výzkum a vývoj</a><br><a href="https://prace.bazos.cz/personalistika/">Vzdělávání a personalistika</a><br><a href="https://prace.bazos.cz/zdravotnictvi/">Zdravotnictví</a><br><a href="https://prace.bazos.cz/zemedelstvi/">Zemědělství</a><br><a href="https://prace.bazos.cz/ostatni/">Ostatní</a><br></div><br><div class="mapaflexcell"><picture><source srcset="/obrazky/reality.webp" type="image/webp"><source srcset="/obrazky/reality.png" type="image/jpeg"><img src="/obrazky/zvirata.png" class="mapaimg" alt="Reality"></picture><span class="maparubriky"><a href="https://reality.bazos.cz/">Reality</a></span><br><a href="https://reality.bazos.cz/byt/">Byty</a><br><a href="https://reality.bazos.cz/dum/">Domy</a><br><a href="https://reality.bazos.cz/projekty/">Nové projekty</a><br><a href="https://reality.bazos.cz/podnajem/">Podnájem, spolubydlící</a><br><a href="https://reality.bazos.cz/garaz/">Garáže</a><br><a href="https://reality.bazos.cz/restaurace/">Hotely, penziony, restaurace</a><br><a href="https://reality.bazos.cz/chata/">Chalupy, Chaty</a><br><a href="https://reality.bazos.cz/kancelar/">Kanceláře</a><br><a href="https://reality.bazos.cz/prostory/">Obchodní prostory</a><br><a href="https://reality.bazos.cz/pozemek/">Pozemky</a><br><a href="https://reality.bazos.cz/sklad/">Sklady</a><br><a href="https://reality.bazos.cz/zahrada/">Zahrady</a><br><a href="https://reality.bazos.cz/ostatni/">Ostatní</a><br></div><br><div class="mapaflexcell"><picture><source srcset="/obrazky/sluzby.webp" type="image/webp"><source srcset="/obrazky/sluzby.png" type="image/jpeg"><img src="/obrazky/zvirata.png" class="mapaimg" alt="Služby"></picture><span class="maparubriky"><a href="https://sluzby.bazos.cz/">Služby</a></span><br><a href="https://sluzby.bazos.cz/automoto/">Auto Moto</a><br><a href="https://sluzby.bazos.cz/cestovani/">Cestování</a><br><a href="https://sluzby.bazos.cz/domaci/">Domácí práce</a><br><a href="https://sluzby.bazos.cz/esoterika/">Esoterika</a><br><a href="https://sluzby.bazos.cz/hlidani/">Hlídání dětí</a><br><a href="https://sluzby.bazos.cz/it/">IT, webdesign</a><br><a href="https://sluzby.bazos.cz/ustajeni/">Koně - služby</a><br><a href="https://sluzby.bazos.cz/skoleni/">Kurzy a školení</a><br><a href="https://sluzby.bazos.cz/opravy/">Opravy, servis</a><br><a href="https://sluzby.bazos.cz/akce/">Pořádání akcí</a><br><a href="https://sluzby.bazos.cz/pravni/">Právo a bezpečnost</a><br><a href="https://sluzby.bazos.cz/prekladatelstvi/">Překladatelství</a><br><a href="https://sluzby.bazos.cz/stehovani/">Přeprava a Stěhování</a><br><a href="https://sluzby.bazos.cz/pujcovny/">Půjčovny</a><br><a href="https://sluzby.bazos.cz/realitni/">Realitní služby</a><br><a href="https://sluzby.bazos.cz/reklama/">Reklama na auto</a><br><a href="https://sluzby.bazos.cz/reklamni/">Reklamní plochy - ostatní</a><br><a href="https://sluzby.bazos.cz/remesla/">Řemeslné a stavební práce</a><br><a href="https://sluzby.bazos.cz/zvirata/">Služby pro zvířata</a><br><a href="https://sluzby.bazos.cz/tvurci/">Tvůrčí služby</a><br><a href="https://sluzby.bazos.cz/ubytovani/">Ubytování</a><br><a href="https://sluzby.bazos.cz/financni/">Účetnictví, poradenství</a><br><a href="https://sluzby.bazos.cz/uklid/">Úklid</a><br><a href="https://sluzby.bazos.cz/vyroba/">Výroba</a><br><a href="https://sluzby.bazos.cz/vyuka/">Výuka hudby</a><br><a href="https://sluzby.bazos.cz/doucovani/">Výuka, doučování</a><br><a href="https://sluzby.bazos.cz/zdravi/">Zdraví a krása</a><br><a href="https://sluzby.bazos.cz/zprostredkovani/">Zprostředkovatelské služby</a><br><a href="https://sluzby.bazos.cz/ostatni/">Ostatní</a><br></div><br><div class="mapaflexcell"><picture><source srcset="/obrazky/sport.webp" type="image/webp"><source srcset="/obrazky/sport.png" type="image/jpeg"><img src="/obrazky/zvirata.png" class="mapaimg" alt="Sport"></picture><span class="maparubriky"><a href="https://sport.bazos.cz/">Sport</a></span><br><a href="https://sport.bazos.cz/fitness/">Fitness, jogging</a><br><a href="https://sport.bazos.cz/fotbal/">Fotbal</a><br><a href="https://sport.bazos.cz/golf/">Golf</a><br><a href="https://sport.bazos.cz/brusle/">In-line, Skateboarding</a><br><a href="https://sport.bazos.cz/kempink/">Kempink</a><br><a href="https://sport.bazos.cz/letectvi/">Letectví</a><br><a href="https://sport.bazos.cz/micove/">Míčové hry</a><br><a href="https://sport.bazos.cz/lov/">Myslivost, lov</a><br><a href="https://sport.bazos.cz/paintball/">Paintball, airsoft</a><br><a href="https://sport.bazos.cz/rybareni/">Rybaření</a><br><a href="https://sport.bazos.cz/hry/">Společenské hry</a><br><a href="https://sport.bazos.cz/tenis/">Tenis, squash, badminton</a><br><a href="https://sport.bazos.cz/turistika/">Turistika, horolezectví</a><br><a href="https://sport.bazos.cz/vodni/">Vodní sporty, potápění</a><br><a href="https://sport.bazos.cz/ostatni/">Vše ostatní</a><br><a href="https://sport.bazos.cz//">Cyklistika</a><br><a href="https://sport.bazos.cz/kolobezky/">Koloběžky</a><br><a href="https://sport.bazos.cz/horska/">Horská kola</a><br><a href="https://sport.bazos.cz/elektrokola/">Elektrokola</a><br><a href="https://sport.bazos.cz/silnicni/">Silniční kola</a><br><a href="https://sport.bazos.cz/soucastky/">Součástky a díly</a><br><a href="https://sport.bazos.cz/cyklistika/">Ostatní cyklistika</a><br><a href="https://sport.bazos.cz//">Zimní sporty</a><br><a href="https://sport.bazos.cz/bezky/">Běžkování</a><br><a href="https://sport.bazos.cz/hokej/">Hokej, bruslení</a><br><a href="https://sport.bazos.cz/lyze/">Lyžování</a><br><a href="https://sport.bazos.cz/skialpy/">Skialpy</a><br><a href="https://sport.bazos.cz/snowboard/">Snowboarding</a><br><a href="https://sport.bazos.cz/zimni/">Ostatní zimní</a><br></div><br><div class="mapaflexcell"><picture><source srcset="/obrazky/stroje.webp" type="image/webp"><source srcset="/obrazky/stroje.png" type="image/jpeg"><img src="/obrazky/zvirata.png" class="mapaimg" alt="Stroje"></picture><span class="maparubriky"><a href="https://stroje.bazos.cz/">Stroje</a></span><br><a href="https://stroje.bazos.cz/cerpadla/">Čerpadla</a><br><a href="https://stroje.bazos.cz/cistici/">Čistící stroje</a><br><a href="https://stroje.bazos.cz/drevoobrabeci/">Dřevoobráběcí stroje</a><br><a href="https://stroje.bazos.cz/generatory/">Generátory</a><br><a href="https://stroje.bazos.cz/historicke/">Historické stroje</a><br><a href="https://stroje.bazos.cz/komunalni/">Komunální technika</a><br><a href="https://stroje.bazos.cz/kovoobrabeci/">Kovoobráběcí stroje</a><br><a href="https://stroje.bazos.cz/lesni/">Lesní technika</a><br><a href="https://stroje.bazos.cz/motory/">Motory</a><br><a href="https://stroje.bazos.cz/potravinarske/">Potravinářské stroje</a><br><a href="https://stroje.bazos.cz/skladova/">Skladová technika</a><br><a href="https://stroje.bazos.cz/stavebni/">Stavební stroje</a><br><a href="https://stroje.bazos.cz/textilni/">Textilní stroje</a><br><a href="https://stroje.bazos.cz/tiskarske/">Tiskařské stroje</a><br><a href="https://stroje.bazos.cz/provozovny/">Vybavení provozoven</a><br><a href="https://stroje.bazos.cz/vyrobni/">Výrobní linky</a><br><a href="https://stroje.bazos.cz/zemedelska/">Zemědělská technika</a><br><a href="https://stroje.bazos.cz/nahradni/">Náhradní díly</a><br><a href="https://stroje.bazos.cz/ostatni/">Ostatní</a><br></div><br><div class="mapaflexcell"><picture><source srcset="/obrazky/vstupenky.webp" type="image/webp"><source srcset="/obrazky/vstupenky.png" type="image/jpeg"><img src="/obrazky/zvirata.png" class="mapaimg" alt="Vstupenky"></picture><span class="maparubriky"><a href="https://vstupenky.bazos.cz/">Vstupenky</a></span><br><a href="https://vstupenky.bazos.cz/dalnicni/">Dálniční známky</a><br><a href="https://vstupenky.bazos.cz/darkove/">Dárkové poukazky</a><br><a href="https://vstupenky.bazos.cz/jizdenky/">Jízdenky</a><br><a href="https://vstupenky.bazos.cz/letenky/">Letenky</a><br><a href="https://vstupenky.bazos.cz/permanentky/">Permanentky</a><br><a href="https://vstupenky.bazos.cz/divadlo/">Divadlo</a><br><a href="https://vstupenky.bazos.cz/festivaly/">Festivaly</a><br><a href="https://vstupenky.bazos.cz/hudba/">Hudba, Koncerty</a><br><a href="https://vstupenky.bazos.cz/deti/">Pro děti</a><br><a href="https://vstupenky.bazos.cz/spolecenske/">Společenské akce</a><br><a href="https://vstupenky.bazos.cz/sport/">Sport</a><br><a href="https://vstupenky.bazos.cz/vystavy/">Výstavy</a><br><a href="https://vstupenky.bazos.cz/ostatni/">Ostatní</a><br></div><br><div class="mapaflexcell"><picture><source srcset="/obrazky/zvirata.webp" type="image/webp"><source srcset="/obrazky/zvirata.png" type="image/jpeg"><img src="/obrazky/zvirata.png" class="mapaimg" alt="Zvířata"></picture><span class="maparubriky"><a href="https://zvirata.bazos.cz/">Zvířata</a></span><br><a href="https://zvirata.bazos.cz/ryba/">Akvarijní rybičky</a><br><a href="https://zvirata.bazos.cz/savec/">Drobní savci</a><br><a href="https://zvirata.bazos.cz/kocka/">Kočky</a><br><a href="https://zvirata.bazos.cz/kun/">Koně</a><br><a href="https://zvirata.bazos.cz/kone-potreby/">Koně - potřeby</a><br><a href="https://zvirata.bazos.cz/pes/">Psi</a><br><a href="https://zvirata.bazos.cz/ptak/">Ptactvo</a><br><a href="https://zvirata.bazos.cz/zvire/">Terarijní zvířata</a><br><a href="https://zvirata.bazos.cz/ostatnidomaci/">Ostatní domácí zvířata</a><br><a href="https://zvirata.bazos.cz/kryti/">Krytí</a><br><a href="https://zvirata.bazos.cz/ztraceni/">Ztraceni a nalezeni</a><br><a href="https://zvirata.bazos.cz/potreby/">Chovatelské potřeby</a><br><a href="https://zvirata.bazos.cz//">Hospodářská zvířata</a><br><a href="https://zvirata.bazos.cz/drubez/">Drůbež</a><br><a href="https://zvirata.bazos.cz/kralik/">Králíci</a><br><a href="https://zvirata.bazos.cz/koza/">Ovce a kozy</a><br><a href="https://zvirata.bazos.cz/prase/">Prasata</a><br><a href="https://zvirata.bazos.cz/skot/">Skot</a><br><a href="https://zvirata.bazos.cz/ostatnihospodarska/">Ostatní hospodářská zvířata</a><br></div><br></div>
+<br>
+
+
+</div>
+
+
+
+</div></div><br>
+
+&copy;2026 Bazoš -  <b>Inzerce, Bazar</b><br>
+<a href="https://www.bazos.cz/napoveda.php">Nápověda</a>, <a href="https://www.bazos.cz/dotazy.php">Dotazy</a>, <a href="https://www.bazos.cz/hodnoceni.php">Hodnocení</a>, <a href="https://www.bazos.cz/kontakt.php">Kontakt</a>, <a href="https://www.bazos.cz/reklama.php">Reklama</a>, <a href="https://www.bazos.cz/podminky.php">Podmínky</a>, <a href="https://www.bazos.cz/ochrana-udaju.php">Ochrana údajů</a>, <a href="https://www.bazos.cz/rss.php">RSS</a>, <form name="formvkm" id="formvkm" method="post" style="display: inline;"><input type="hidden" name="vkm" value="m"><input type="submit" class="vkm" value="Mobilní verze"></form><br>
+Inzeráty celkem:<b>
+1627963</b>, inzerce za 24 hodin: <b>60897</b><br><br>
+<a href="https://www.bazos.cz/mapa-kategorie.php">Mapa kategorií</a>, <a href="https://www.bazos.cz/mapa-search.php">Nejvyhledávanější výrazy</a>, Tmavý motiv: <form name="formdark" action="https://www.bazos.cz" method="post" style="display: inline;"><input type="hidden" name="darkmode" value="1"><input type="submit" class="vkm" value="Vypnuto"></form><br>
+Země: <a href="https://www.bazos.cz">Česká republika</a>, <a href="https://www.bazos.sk">Slovensko</a>, <a href="https://www.bazos.pl">Polsko</a>, <a href="https://www.bazos.at">Rakousko</a>
+<br>
+<br>
+</div>
+
+<script src="https://www.bazos.cz/cookie-consent.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+cookieconsent.run({"notice_banner_type":"simple","consent_type":"express","palette":"light","language":"cs","page_load_consent_levels":["strictly-necessary"],"notice_banner_reject_button_hide":false,"preferences_center_close_button_hide":false,"page_refresh_confirmation_buttons":false,"cookie_domain": "bazos.cz"});
+});
+</script>
+<a href="#" id="open_preferences_center"> </a>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NZW1QTHKBB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+});
+
+  gtag('config', 'G-NZW1QTHKBB');
+</script>
+</body>
+</html>
